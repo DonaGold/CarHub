@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Book {{ car.title }} - CarHub{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-body">
+        <h4>Book: {{ car.title }}</h4>
+        <p class="small text-muted">{{ car.brand }} • {{ car.model }} • ₹{{ car.rent_per_day }} / day</p>
+        <form method="post">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary">Request Booking</button>
+            <a class="btn btn-outline-secondary" href="{{ car.get_absolute_url }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <h5>Booking info</h5>
+        <p class="small text-muted">The dealer will confirm or reject your booking. Total price is calculated after selecting dates.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

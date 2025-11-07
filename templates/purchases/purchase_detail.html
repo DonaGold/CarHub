@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Purchase #{{ purchase.pk }} - CarHub{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4>Purchase #{{ purchase.pk }}</h4>
+    <p><strong>Car:</strong> <a href="{{ purchase.car.get_absolute_url }}">{{ purchase.car.title }}</a></p>
+    <p><strong>Buyer:</strong> {{ purchase.buyer.username }}</p>
+    <p><strong>Price:</strong> ₹{{ purchase.price }}</p>
+    <p><strong>Date:</strong> {{ purchase.purchase_date|date:"M d, Y H:i" }}</p>
+
+    <div class="mt-3">
+      <a class="btn btn-outline-primary" href="{% url 'cars:list' %}">Back to Listings</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

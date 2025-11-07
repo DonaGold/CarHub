@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings - CarHub{% endblock %}
+{% block content %}
+<h3>Bookings for your listings</h3>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Car</th>
+      <th>Customer</th>
+      <th>Period</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in bookings %}
+      <tr>
+        <td>{{ b.pk }}</td>
+        <td><a href="{{ b.car.get_absolute_url }}">{{ b.car.title }}</a></td>
+        <td>{{ b.customer.username }}</td>
+        <td>{{ b.start_date }} → {{ b.end_date }}</td>
+        <td>₹{{ b.total_price }}</td>
+        <td>{{ b.status|capfirst }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'bookings:detail' b.pk %}">View</a>
+          <a class="btn btn-sm btn-success" href="{% url 'bookings:change_status' b.pk 'confirmed' %}">Confirm</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'bookings:change_status' b.pk 'cancelled' %}">Reject</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-muted">No bookings yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

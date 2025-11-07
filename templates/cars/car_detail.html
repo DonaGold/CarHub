@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ car.title }} - CarHub{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <div class="card">
+      {% if car.image %}
+        <img src="{{ car.image.url }}" class="card-img-top" style="height:420px; object-fit:cover;" alt="{{ car.title }}">
+      {% else %}
+        <div class="bg-light d-flex align-items-center justify-content-center" style="height:420px;">
+          <span class="text-muted">No image</span>
+        </div>
+      {% endif %}
+      <div class="card-body">
+        <h3 class="card-title">{{ car.title }}</h3>
+        <p class="text-muted mb-1">{{ car.brand }} • {{ car.model }} • {{ car.year }}</p>
+        <p class="mb-2"><strong>Condition:</strong> {{ car.condition|default:"—" }} • <strong>Fuel:</strong> {{ car.fuel_type|default:"—" }}</p>
+        <p>{{ car.description|linebreaks }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Seller</h5>
+        <p class="mb-1">{{ car.dealer.username }}</p>
+        {% if car.dealer.company_name %}<p class="small text-muted mb-1">{{ car.dealer.company_name }}</p>{% endif %}
+        <hr>
+        {% if car.transaction_type == 'sale' %}
+          <h4 class="text-success">₹{{ car.price }}</h4>
+          <p class="small text-muted mb-2">One-time purchase</p>
+          {% if car.is_available %}
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'purchases:buy' car.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-success w-100">Buy Now</button>
+              </form>
+            {% else %}
+              <a class="btn btn-primary w-100" href="{% url 'users:login' %}?next={{ request.path }}">Login to Buy</a>
+            {% endif %}
+          {% else %}
+            <div class="alert alert-secondary">This car is sold.</div>
+          {% endif %}
+        {% else %}
+          <h4 class="text-primary">₹{{ car.rent_per_day }} / day</h4>
+          <p class="small text-muted mb-2">Rent this car by selecting dates.</p>
+          {% if car.is_available %}
+            {% if user.is_authenticated %}
+              <a class="btn btn-primary w-100" href="{% url 'bookings:create' car.pk %}">Book for Rent</a>
+            {% else %}
+              <a class="btn btn-outline-primary w-100" href="{% url 'users:login' %}?next={{ request.path }}">Login to Book</a>
+            {% endif %}
+          {% else %}
+            <div class="alert alert-secondary">Currently unavailable for rent.</div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body small text-muted">
+        <p><strong>Listed on:</strong> {{ car.created_at|date:"M d, Y" }}</p>
+        <p><strong>Availability:</strong> {% if car.is_available %}Available{% else %}Unavailable / Sold{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

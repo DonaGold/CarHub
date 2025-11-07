@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Booking #{{ booking.pk }} - CarHub{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h4>Booking #{{ booking.pk }}</h4>
+        <p class="mb-1"><strong>Car:</strong> <a href="{{ booking.car.get_absolute_url }}">{{ booking.car.title }}</a></p>
+        <p class="mb-1"><strong>Customer:</strong> {{ booking.customer.username }}</p>
+        <p class="mb-1"><strong>Period:</strong> {{ booking.start_date }} → {{ booking.end_date }}</p>
+        <p class="mb-1"><strong>Total:</strong> ₹{{ booking.total_price }}</p>
+        <p class="mb-1"><strong>Status:</strong> {{ booking.status|capfirst }}</p>
+      </div>
+    </div>
+
+    {% if user == booking.car.dealer %}
+      <div class="card">
+        <div class="card-body">
+          <h5>Manage Booking</h5>
+          <div class="d-flex gap-2">
+            <a href="{% url 'bookings:change_status' booking.pk 'confirmed' %}" class="btn btn-success btn-sm">Confirm</a>
+            <a href="{% url 'bookings:change_status' booking.pk 'cancelled' %}" class="btn btn-danger btn-sm">Reject</a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body small text-muted">
+        <p><strong>Listed by:</strong> {{ booking.car.dealer.username }}</p>
+        <p><strong>Created:</strong> {{ booking.created_at|date:"M d, Y H:i" }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

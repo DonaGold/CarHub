@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Booking Requested - CarHub{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4>Booking Requested</h4>
+    <p>Your booking request for <strong>{{ booking.car.title }}</strong> has been submitted. The dealer will review and confirm or reject it.</p>
+    <a class="btn btn-primary" href="{% url 'bookings:detail' booking.pk %}">View Booking</a>
+    <a class="btn btn-outline-secondary" href="{% url 'cars:list' %}">Back to Listings</a>
+  </div>
+</div>
+{% endblock %}

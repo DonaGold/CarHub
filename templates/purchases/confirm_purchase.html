@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Confirm Purchase - CarHub{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h4>Confirm purchase</h4>
+        <p>You are about to buy <strong>{{ car.title }}</strong> from <strong>{{ car.dealer.username }}</strong>.</p>
+        <p class="mb-2"><strong>Price:</strong> ₹{{ car.price }}</p>
+        <form method="post">
+          {% csrf_token %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-success">Confirm Purchase</button>
+            <a class="btn btn-outline-secondary" href="{{ car.get_absolute_url }}">Cancel</a>
+          </div>
+        </form>
+        <hr>
+        <p class="small text-muted">This demo does not process real payments. Integrate Stripe/Razorpay for production to handle payments and receipts.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

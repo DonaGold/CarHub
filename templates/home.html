@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Home - CarHub{% endblock %}
+{% block content %}
+<div class="row align-items-center">
+  <div class="col-lg-7">
+    <h1 class="display-5">Find, Rent or Buy Your Next Car</h1>
+    <p class="lead">Browse dealer listings for sale or rent. Simple booking & purchase flow for a quick demo.</p>
+    <a class="btn btn-primary btn-lg me-2" href="{% url 'cars:list' %}">Browse Cars</a>
+    {% if user.is_authenticated and user.is_dealer %}
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'cars:create' %}">Add Listing</a>
+    {% else %}
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'users:register' %}">Become a Dealer</a>
+    {% endif %}
+  </div>
+  <div class="col-lg-5 text-center">
+    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=..." alt="car" class="img-fluid rounded shadow">
+  </div>
+</div>
+
+<hr class="my-4">
+
+<h3>Popular Listings</h3>
+<div class="row">
+  {% for car in cars|default:None %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+        {% if car.image %}
+          <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car.title }}">
+        {% else %}
+          <div class="ratio ratio-16x9 bg-secondary text-white d-flex align-items-center justify-content-center">
+            No image
+          </div>
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ car.title }}</h5>
+          <p class="card-text">{{ car.brand }} • {{ car.model }} • {{ car.year }}</p>
+          <a href="{{ car.get_absolute_url }}" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No featured cars yet. Visit <a href="{% url 'cars:list' %}">Browse Cars</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}
